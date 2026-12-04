@@ -2,17 +2,20 @@ import { useNavigate } from "react-router-dom"
 import styles from '../styles/Home.module.css'
 import Card from '../components/Card'
 import { Icon } from '@mdi/react';
+import OptionMenu from "../components/OptionMenu";
 import { mdiViewDashboard, mdiHome, mdiCardAccountDetailsOutline, mdiMessage, mdiNoteMultiple, mdiAccountGroup, mdiBellOutline, mdiAccount, mdiCog, mdiHelpBox, mdiSecurity, mdiNoteEdit } from "@mdi/js";
-
+import React, { useState } from 'react'
 
 export default function Home ({ setToken }){
 
     const navigate = useNavigate()
-
     const logOut = () => {
-        window.localStorage.removeItem('loggedUser')
-        setToken(null)
-        navigate('/')
+
+        console.log("Hola")
+
+        // // window.localStorage.removeItem('loggedUser')
+        // // setToken(null)
+        // // navigate('/')
 
     } 
 
@@ -58,10 +61,21 @@ export default function Home ({ setToken }){
                         </div>
                     </div>
                     <div>
-                        <div><Icon path={mdiBellOutline} size={1.5}/></div>
-                        <div onClick={logOut}><Icon path={mdiCog} size={1.5}/></div>
-                        <div><Icon path={mdiHelpBox} size={1.5}/></div>
-                        <div><Icon path={mdiSecurity} size={1.5}/></div>
+                        <OptionMenu IconOpt={{path: mdiBellOutline, size: 1.5}} options={[{value: 'Log Out', action: logOut, label: 'logout'}]}/>                        
+                        
+                        
+                        <div onClick={logOut}>
+                            <Icon path={mdiCog} size={1.5}/>
+                        </div>
+
+                        <div>
+                            <Icon path={mdiHelpBox} size={1.5}/>
+                        </div>
+                        
+                        <div>
+                            <Icon path={mdiSecurity} size={1.5}/>
+                        </div>
+                    
                     </div>
                 </header>
                 <section className={styles.sectionMain}>
