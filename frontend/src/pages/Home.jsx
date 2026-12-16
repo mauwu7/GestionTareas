@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom"
 import styles from '../styles/Home.module.css'
 import Card from '../components/Card'
+import MenuBar from "../components/MenuBar";
 import { Icon } from '@mdi/react';
-import OptionMenu from "../components/OptionMenu";
-import { mdiViewDashboard, mdiHome, mdiCardAccountDetailsOutline, mdiMessage, mdiNoteMultiple, mdiAccountGroup, mdiBellOutline, mdiAccount, mdiCog, mdiHelpBox, mdiSecurity, mdiNoteEdit } from "@mdi/js";
+
+import { mdiViewDashboard, mdiHome, mdiCardAccountDetailsOutline, mdiMessage, mdiNoteMultiple, mdiAccountGroup, mdiAccount, mdiNoteEdit } from "@mdi/js";
 import React, { useState } from 'react'
 
 export default function Home ({ setToken }){
@@ -59,24 +60,13 @@ export default function Home ({ setToken }){
                             <p>Hi there,</p>
                             <p>Usuario administrador (@Hola)</p>
                         </div>
-                    </div>
-                    <div>
-                        <OptionMenu IconOpt={{path: mdiBellOutline, size: 1.5}} options={[{value: 'Log Out', action: logOut, label: 'logout'}]}/>                        
-                        
-                        
-                        <div onClick={logOut}>
-                            <Icon path={mdiCog} size={1.5}/>
-                        </div>
-
-                        <div>
-                            <Icon path={mdiHelpBox} size={1.5}/>
-                        </div>
-                        
-                        <div>
-                            <Icon path={mdiSecurity} size={1.5}/>
-                        </div>
                     
                     </div>
+
+                    <div> 
+                        <MenuBar />
+                    </div>
+
                 </header>
                 <section className={styles.sectionMain}>
                     <h2>Your Groups</h2>
