@@ -41,9 +41,44 @@
 
 .headerMain > div:last-child{
     display: flex;
+    align-items: center;
     gap: 30px;
     font-weight: bold;
     padding: 15px;
+    & > button{
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+    }
+}
+
+
+.MenuBarTrigger{
+    background-color: #FFFF;
+    color: black;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 5px 2px rgba(79, 79, 79, 0.849);
+    border-left: 10px solid #FBC02D;
+
+}
+
+.MenuBarItem{
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    
+    &.MenuBarItem:hover{
+        background-color: #bababc;
+        outline: none;
+    }
 }
 
 

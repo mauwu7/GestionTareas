@@ -5,18 +5,17 @@ import MenuBar from "../components/MenuBar";
 import { Icon } from '@mdi/react';
 
 import { mdiViewDashboard, mdiHome, mdiCardAccountDetailsOutline, mdiMessage, mdiNoteMultiple, mdiAccountGroup, mdiAccount, mdiNoteEdit } from "@mdi/js";
-import React, { useState } from 'react'
+
 
 export default function Home ({ setToken }){
 
     const navigate = useNavigate()
+
     const logOut = () => {
-
-        console.log("Hola")
-
-        // // window.localStorage.removeItem('loggedUser')
-        // // setToken(null)
-        // // navigate('/')
+        console.log("HOLA DE NUEVO")
+        window.localStorage.removeItem('loggedUser')
+        setToken(null)
+        navigate('/')
 
     } 
 
@@ -63,9 +62,8 @@ export default function Home ({ setToken }){
                     
                     </div>
 
-                    <div> 
-                        <MenuBar />
-                    </div>
+                    {/** Por defecto MenuBar se renderiza como un div*/}
+                    <MenuBar LogOut={logOut}/>
 
                 </header>
                 <section className={styles.sectionMain}>
