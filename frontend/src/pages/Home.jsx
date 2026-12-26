@@ -3,21 +3,48 @@ import styles from '../styles/Home.module.css'
 import Card from '../components/Card'
 import MenuBar from "../components/MenuBar";
 import { Icon } from '@mdi/react';
+import { useEffect, useState } from "react";
+import grupoService from "../services/grupoService";
 
 import { mdiViewDashboard, mdiHome, mdiCardAccountDetailsOutline, mdiMessage, mdiNoteMultiple, mdiAccountGroup, mdiAccount, mdiNoteEdit } from "@mdi/js";
 
 
-export default function Home ({ setToken }){
+export default function Home ({ setToken, token }){
 
     const navigate = useNavigate()
 
+    const [grupos, setGrupos] = useState([])
+    
+
+
+    useEffect(() => {
+        let ignore = false
+    
+        async function startFetching(){
+            let response = await grupoService.getGrupos(token)
+            if(!ignore) {
+                setGrupos(response)
+                setArr(response)
+            }
+        }
+        startFetching()
+        return () => {ignore=true}
+
+    }, [])
+
     const logOut = () => {
-        console.log("HOLA DE NUEVO")
-        window.localStorage.removeItem('loggedUser')
-        setToken(null)
-        navigate('/')
+        try{
+            window.localStorage.removeItem('loggedUser')
+            setToken(null)
+            navigate('/')
+
+        }catch(error){
+            console.log("There was an error trying to remove the item")
+        }
 
     } 
+
+
 
     return (
         <div className={styles.main}>
@@ -70,11 +97,13 @@ export default function Home ({ setToken }){
                     <h2>Your Groups</h2>
                     <h2>Announcements</h2>
                     <section>
-                        <Card/>
-                        <Card />
-                        <Card />
-                        <Card /> 
-                        <p style={{alignSelf: 'center'}}>Ver mas</p>
+                        { grupos.length == 0 ? 
+                        <p>Looks like you don't have any groups yet!</p>
+                        :grupos.length <= 4 ? 
+                        grupos.map((grupo) => <Card key={grupo.nombreGrupo} title={grupo.nombreGrupo} description={grupo.descripcionGrupo}/>) 
+                        :grupos.slice(0, 3).map((grupo) => <Card key={grupo.nombreGrupo} title={grupo.nombreGrupo} description={grupo.descripcionGrupo}/>)
+                        }
+                        {grupos.length > 4  && <p style={{alignSelf: 'center'}}>Ver mas</p>}
                     </section >
                     <aside>
                         <article className={styles.asideArticle}>

@@ -2,14 +2,13 @@ import styles from '../styles/Card.module.css'
 import { mdiShareAll, mdiStarPlusOutline, mdiEyePlusOutline } from '@mdi/js'
 import { Icon } from '@mdi/react'
 
-export default function Card({title, description}){
+export default function Card({title, description, id}){
+
     return(
-        <div className={styles.card}>
-            <h3>Super cool project</h3>
+        <div key={id} className={styles.card}>
+            <h3>{title}</h3>
             <p>
-                Vestibulum justo ligula, accumsan vel eros ut, ornare feugiat diam. 
-                Quisque velit ipsum, pharetra non lorem nec, eleifend gravida tortor. 
-                Vestibulum cursus sodales lacus, at vulputate purus eleifend eget.
+                {description}
             </p>
             <div>
                 <Icon path={mdiEyePlusOutline} size={1} />

@@ -27,7 +27,7 @@ function App() {
      /*Cambio momentaneo  */
     return(
         <Routes>                            
-            <Route path='/' element={ !token ? <Home setToken={setToken}/>:<Home setToken={setToken}/>}/>
+            <Route path='/' element={ !token ? <Login setToken={setToken}/>:<Home setToken={setToken} token={token}/>}/>
             {!token && <Route path='/create' element={<Register />}/>}
         </Routes>
     )
