@@ -23,10 +23,11 @@ public class JwtService {
         return Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(UserDetails userDetails){
+    public String generateToken(UsuarioDetails usuarioDetails){
         return Jwts.builder()
-                .subject(userDetails.getUsername()) //El email es el subject
-                .claim("roles", userDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
+                .subject(usuarioDetails.getUsername()) //El email es el subject
+                .claim("roles", usuarioDetails.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
+                .claim("id", usuarioDetails.getUsuario().getId())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() +1000*60*60*10)) //10 horas
                 .signWith(getSigningKey()).compact();

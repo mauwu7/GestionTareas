@@ -11,6 +11,7 @@ import org.example.backend.repository.EmpleadorRepository;
 import org.example.backend.repository.UsuarioRepository;
 import org.example.backend.security.JwtService;
 
+import org.example.backend.security.UsuarioDetails;
 import org.example.backend.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -59,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public TokenDTO loginUsuario(LoginDTO loginDTO) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginDTO.getEmail(), loginDTO.getPassword()));
-        UserDetails userDetails = usuarioDetailsService.loadUserByUsername(loginDTO.getEmail());
+        UsuarioDetails userDetails = usuarioDetailsService.loadUserByUsername(loginDTO.getEmail());
         String token = jwtService.generateToken(userDetails);
         return new TokenDTO(token, "login succesful");
     }

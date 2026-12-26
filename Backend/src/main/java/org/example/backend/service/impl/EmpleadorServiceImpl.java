@@ -1,20 +1,22 @@
 package org.example.backend.service.impl;
 
+import org.example.backend.DTO.EmpleadoDTO;
+import org.example.backend.DTO.GrupoDTO;
 import org.example.backend.exception.GrupoRegisteredException;
 import org.example.backend.exception.UserNotFoundException;
 import org.example.backend.exception.UserRegisteredException;
 
-import org.example.backend.model.Empleado;
-import org.example.backend.model.Empleador;
-import org.example.backend.model.Grupo;
-import org.example.backend.model.Tarea;
+import org.example.backend.model.*;
 import org.example.backend.repository.EmpleadoRepository;
 import org.example.backend.repository.EmpleadorRepository;
 import org.example.backend.repository.GrupoRepository;
+import org.example.backend.security.UsuarioDetails;
 import org.example.backend.service.EmpleadorService;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -52,9 +54,18 @@ public class EmpleadorServiceImpl implements EmpleadorService {
     }
 
     @Override
-    public List<Grupo> gruposEmpleador(Long id){
-        Empleador empleador = auxFinder(id);
-        return empleador.getGrupos();
+    public List<GrupoDTO> gruposEmpleador(@NonNull UsuarioDetails usuarioDetails){
+        Empleador empleador = auxFinder(usuarioDetails.getUsuario().getId());
+        List<GrupoDTO> grupos = new ArrayList<>();
+        for(Grupo grupo: empleador.getGrupos()){
+            GrupoDTO grupoDTO = new GrupoDTO(grupo.getNombreGrupo(), grupo.getDescripcion());
+            for(Empleado empleado: grupo.getMiembros()){
+                EmpleadoDTO empleadoDTO = new EmpleadoDTO(empleado.getEmail(), empleado.getUsername(), empleado.getName());
+                grupoDTO.getMiembros().add(empleadoDTO);
+            }
+            grupos.add(grupoDTO);
+        }
+        return grupos;
     }
 
     @Override

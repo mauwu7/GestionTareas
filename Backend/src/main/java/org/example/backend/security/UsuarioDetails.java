@@ -17,6 +17,16 @@ public class UsuarioDetails implements UserDetails {
         this.usuario = usuario;
     }
 
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    @Override
+    public String toString() {
+        return usuario.toString();
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_"+usuario.getRol().name()));

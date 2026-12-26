@@ -24,7 +24,7 @@ public class UsuarioDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(@NonNull String email) throws UsernameNotFoundException {
+    public UsuarioDetails loadUserByUsername(@NonNull String email) throws UsernameNotFoundException {
         Usuario usuario = usuarioRepository.findUsuarioByEmail(email).orElseThrow(()->new UsernameNotFoundException("Usuario no encotrado"));
         return new UsuarioDetails(usuario);
     }
