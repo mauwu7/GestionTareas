@@ -2,7 +2,10 @@ import Login from './pages/Login'
 import { useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Register from './pages/Register'
-import Home from './pages/Home'
+import Main from './pages/Main'
+import HomeC from './components/HomeC'
+import Groups from './components/Groups'
+
 
 function App() {
 
@@ -14,6 +17,7 @@ function App() {
         if(loggedUserJSON){
             try{
               setToken(JSON.parse(loggedUserJSON))
+
             }
             catch{
                 window.localStorage.removeItem('loggedUser')
@@ -24,11 +28,21 @@ function App() {
 
      if(checkingSession) return null
 
-     /*Cambio momentaneo  */
+     /*Corregir que Groups sea un componente y no una pagina  */
     return(
-        <Routes>                            
-            <Route path='/' element={ !token ? <Login setToken={setToken}/>:<Home setToken={setToken} token={token}/>}/>
-            {!token && <Route path='/create' element={<Register />}/>}
+        <Routes>                                      
+            {!token ?     
+            <>
+              <Route path='/' element={<Login setToken={setToken}/>}/>
+              <Route path='/create' element={<Register/>}/>            
+            </>:
+            <>
+              <Route element={<Main setToken={setToken} token={token}/>}>
+                <Route path='/' element={<HomeC />}/>
+                <Route path='/grupos' element={<Groups />}/>
+              </Route>
+            </> 
+            }
         </Routes>
     )
 }
